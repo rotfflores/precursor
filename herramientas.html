@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis herramientas · No hay vida mejor</title>
+  <meta name="description" content="Herramientas para precursores regulares: horas, cronómetro, revisitas, plan semanal, informe y rutina espiritual.">
+  <meta name="theme-color" content="#17283f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>🫙</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body class="pagina-herramientas">
+  <header class="barra">
+    <a class="marca" href="index.html">No hay <span>vida mejor</span></a>
+    <nav aria-label="Secciones">
+      <a href="index.html">El frasco</a>
+      <a href="herramientas.html" aria-current="page">Herramientas</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="herramientas" class="taller" aria-labelledby="taller-titulo">
+      <div class="app">
+        <header class="app-cabeza">
+          <div>
+            <p class="app-sobre" id="taller-titulo">Herramientas del precursor</p>
+            <h1 id="app-saludo">Hola</h1>
+            <p class="app-fecha" id="app-fecha"></p>
+          </div>
+          <div class="app-rapidas" id="app-rapidas"></div>
+        </header>
+
+        <div class="app-cuerpo">
+          <div class="app-menu" role="tablist" aria-label="Herramientas" id="pestanas"></div>
+          <div class="app-vista" id="paneles" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <footer class="pie">
+    <p>Proyecto personal y no oficial; no está afiliado a jw.org ni a Watch Tower.</p>
+    <p>Tus datos se guardan solo en este dispositivo.</p>
+  </footer>
+
+  <script src="js/versiculos.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/interfaz.js"></script>
+  <script src="js/herramientas.js"></script>
+</body>
+</html>

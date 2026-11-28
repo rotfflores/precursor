@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>No hay vida mejor · Para precursores regulares</title>
+  <meta name="description" content="Un frasco 3D con notitas bíblicas para precursores regulares.">
+  <meta name="theme-color" content="#17283f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>🫙</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="index.html">No hay <span>vida mejor</span></a>
+    <nav aria-label="Secciones">
+      <a href="index.html" aria-current="page">El frasco</a>
+      <a href="herramientas.html">Herramientas</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="frasco" class="rincon">
+      <div class="saludo">
+        <p class="para">Para precursores regulares</p>
+        <h1>¿Cómo te sientes hoy?</h1>
+        <p>Toca un botón. El frasco se abrirá y sacará una notita con un texto bíblico de la Traducción del Nuevo Mundo para ti.</p>
+      </div>
+
+      <div class="escenario" id="escenario">
+        <div id="lienzo" class="lienzo" role="img" aria-label="Frasco de vidrio lleno de notitas de colores"></div>
+        <p class="pista" id="pista">Arrastra para girar el frasco · tócalo para una sorpresa</p>
+        <p class="solo-lector" id="estado" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="panel-botones">
+        <div class="botones" id="botones"></div>
+        <button type="button" class="sorpresa" id="sorpresa">✨ Sorpréndeme</button>
+      </div>
+    </section>
+
+  </main>
+
+  <dialog id="nota" class="nota" aria-labelledby="nota-titulo nota-cita">
+    <article class="papel desdoblar" id="papel">
+      <button type="button" class="cerrar" data-accion="cerrar" aria-label="Cerrar la notita">×</button>
+      <p class="nota-titulo" id="nota-titulo"></p>
+      <h3 class="nota-cita" id="nota-cita"></h3>
+      <p class="nota-version">Traducción del Nuevo Mundo</p>
+
+      <blockquote id="nota-mio" hidden></blockquote>
+      <p class="nota-resumen"><span>En pocas palabras</span> <span id="nota-resumen"></span></p>
+
+      <a class="leer" id="nota-enlace" target="_blank" rel="noopener">📖 Leer el texto en mi Biblia (TNM)</a>
+
+      <details class="pegar" id="nota-pegar">
+        <summary id="nota-pegar-titulo">Pegar el texto en esta notita</summary>
+        <p>Copia el versículo desde JW Library y pégalo aquí. Se guarda solo en este dispositivo y aparecerá cada vez que salga esta cita.</p>
+        <textarea id="nota-campo" rows="4" aria-label="Texto del versículo copiado de tu Biblia"></textarea>
+        <button type="button" class="btn" data-accion="fijar">Guardar texto</button>
+      </details>
+
+      <p class="nota-idea" id="nota-idea"></p>
+      <div class="acciones">
+        <button type="button" class="btn principal" data-accion="otra">Otra notita</button>
+        <button type="button" class="btn" data-accion="guardar" id="nota-guardar">♡ Guardar</button>
+        <button type="button" class="btn" data-accion="copiar" id="nota-copiar">Copiar</button>
+        <button type="button" class="btn" data-accion="compartir" id="nota-compartir" hidden>Compartir</button>
+      </div>
+    </article>
+  </dialog>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <footer class="pie">
+    <p>Proyecto personal y no oficial; no está afiliado a jw.org ni a Watch Tower. Para estudiar los textos, usa tu Biblia y las publicaciones oficiales.</p>
+    <p>Los textos se leen en la Traducción del Nuevo Mundo, directamente en jw.org o JW Library. Las frases «En pocas palabras» son resúmenes propios, no citas de la Biblia.</p>
+  </footer>
+
+  <script src="js/versiculos.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/frasco.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
