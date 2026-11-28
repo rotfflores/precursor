@@ -83,32 +83,6 @@ button { cursor: pointer; }
 .plano.abierto .plano-tapa { transform: translate(110px, -34px) rotate(34deg); }
 .plano.abierto .plano-voladora { opacity: 1; transform: translateY(-170px) scale(2) rotate(-6deg); }
 
-/* ---------- La notita abierta ---------- */
-.nota { border: 0; padding: 0; background: transparent; width: min(94vw, 480px); max-height: 94vh; overflow: auto; color: var(--tinta); }
-.nota::backdrop { background: rgba(10, 18, 32, .62); backdrop-filter: blur(3px); }
-.papel { position: relative; padding: 26px clamp(18px, 6vw, 34px) 24px; text-align: center; border-radius: 6px 6px 22px 6px;
-  background: linear-gradient(var(--tono, #ffd36e) 0 10px, transparent 10px), var(--papel);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, .4); }
-.nota[open] .desdoblar { animation: desdoblar .65s cubic-bezier(.2, .9, .3, 1.15) both; }
-@keyframes desdoblar { from { opacity: 0; transform: perspective(900px) rotateX(-75deg) scale(.6); } to { opacity: 1; transform: none; } }
-.cerrar { position: absolute; top: 16px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: transparent; font-size: 1.7rem; line-height: 1; }
-.cerrar:hover { background: var(--arena); }
-.nota-titulo { font: 700 1.5rem var(--mano); color: var(--tinta-2); margin: 4px 30px 6px; }
-.nota-cita { font-size: clamp(2rem, 8vw, 2.7rem); margin: 0; }
-.nota-version { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--miel-osc); }
-#nota-mio { margin: 0 0 14px; font: 500 1.15rem/1.5 var(--titulo); white-space: pre-line; }
-#nota-mio::before { content: '«'; } #nota-mio::after { content: '»'; }
-.nota-resumen { font-size: 1.08rem; }
-.nota-resumen > span:first-child { display: block; font: 700 1.15rem var(--mano); color: var(--tinta-2); }
-.leer { display: block; padding: 13px; border-radius: 12px; background: var(--noche); color: var(--crema); font-weight: 800; text-decoration: none; }
-.leer:hover { background: var(--noche-2); }
-.pegar { margin-top: 10px; font-size: .9rem; text-align: left; }
-.pegar summary { cursor: pointer; font-weight: 700; color: var(--tinta-2); text-align: center; }
-.pegar p { margin: 8px 0; }
-.pegar textarea { margin-bottom: 8px; }
-.nota-idea { margin: 14px 0; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--tono, #ffd36e) 35%, white); font-size: .95rem; }
-.acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-
 /* ---------- Controles ---------- */
 .btn { display: inline-block; padding: 9px 16px; border-radius: 99px; border: 1.5px solid var(--borde); background: #fff; font-weight: 700; font-size: .92rem; text-decoration: none; }
 .btn:hover { border-color: var(--miel); }
@@ -128,8 +102,8 @@ label.marca-caja { flex-direction: row; align-items: center; gap: 10px; font-siz
 .aviso { position: fixed; left: 50%; bottom: 22px; translate: -50% 20px; z-index: 50; max-width: 90vw; padding: 11px 18px; border-radius: 99px;
   background: var(--tinta); color: var(--crema); font-weight: 700; font-size: .9rem; text-align: center; opacity: 0; pointer-events: none; transition: .25s; }
 .aviso.visible { opacity: 1; translate: -50% 0; }
-.pie { text-align: center; padding: 24px 16px 40px; font-size: .82rem; color: var(--tinta-2); border-top: 1px solid var(--borde); }
-.pie p { max-width: 70ch; margin: 0 auto 6px; }
+.pie { text-align: center; padding: 18px 16px 28px; font-size: .66rem; color: var(--tinta-2); border-top: 1px solid var(--borde); }
+.pie p { max-width: 90ch; margin: 0 auto 3px; }
 
 @media (max-width: 860px) {
   .rincon { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: 'saludo' 'escenario' 'botones'; padding-top: 18px; }

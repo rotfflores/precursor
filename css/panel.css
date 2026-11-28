@@ -277,16 +277,6 @@
 .hoja dt { color: var(--p-tinta-3); font-size: .84rem; }
 .hoja dd { margin: 0; font-weight: 650; text-align: right; overflow-wrap: anywhere; min-width: 0; }
 
-/* ---------- Notitas guardadas ---------- */
-.taller .guardadas { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
-.taller .guardada { display: flex; flex-direction: column; gap: 10px; padding: 20px; background: var(--p-sup); border: 1px solid var(--p-borde); border-radius: 16px; box-shadow: var(--p-sombra); }
-.categoria { display: flex; align-items: center; gap: 8px; font-size: .74rem; font-weight: 600; color: var(--p-tinta-3); }
-.categoria i { width: 10px; height: 10px; border-radius: 50%; background: var(--tono); box-shadow: 0 0 0 1px rgba(20, 28, 43, .15); }
-.taller .guardada h4 { margin: 0; font: 700 1.4rem var(--titulo); }
-.taller .guardada p { color: var(--p-tinta-2); }
-.guardada footer { display: flex; align-items: center; gap: 4px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--p-borde); }
-.guardada footer .btn { margin-right: auto; }
-
 /* ---------- Ajustes ---------- */
 .opcion { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 14px; border-top: 1px solid var(--p-borde); }
 .opcion > div { flex: 1; min-width: 180px; }
@@ -323,11 +313,11 @@
 }
 @media (max-width: 920px) {
   .app-cuerpo { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  /* Menú en dos filas de cuatro, a todo lo ancho. */
-  .app-menu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+  /* Menú en dos filas (cuatro y tres), a todo lo ancho. */
+  .app-menu { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px;
     margin: 0 calc(-1 * clamp(14px, 3vw, 36px)); padding: 8px; border-width: 0 0 1px; border-radius: 0; }
   .menu-grupo { display: none; }
-  .app-menu button { position: relative; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; min-height: 56px; padding: 6px 2px;
+  .app-menu button { position: relative; flex: 0 0 calc(25% - 3px); flex-direction: column; justify-content: center; gap: 4px; min-width: 0; min-height: 56px; padding: 6px 2px;
     font-size: .7rem; line-height: 1.15; text-align: center; white-space: normal; }
   .activo { position: absolute; top: 7px; left: calc(50% + 13px); margin: 0; }
 }

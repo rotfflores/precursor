@@ -12,17 +12,16 @@ El frasco 3D necesita internet (carga three.js desde un CDN); sin conexión se m
 ## Qué incluye
 
 - 15 botones de sentimientos y «Sorpréndeme». No repite una cita hasta haber salido todas.
-- Cada notita: cita, resumen propio, enlace al texto en jw.org / JW Library y una idea práctica.
+- Cada notita: cita, resumen propio y enlace al texto en jw.org / JW Library.
 - Mis horas (meta anual y mensual, año de servicio de septiembre a agosto).
 - Cronómetro, revisitas y cursos, plan semanal, rutina espiritual e informe mensual.
-- Notitas guardadas, ajustes y respaldo.
+- Ajustes y respaldo.
 
 ## Sobre el texto bíblico
 
 La página no copia el texto de la Traducción del Nuevo Mundo: las
 [condiciones de uso de jw.org](https://www.jw.org/es/condiciones-de-uso/) no permiten reproducirlo en otro
-sitio o aplicación. Cada notita enlaza al versículo oficial. Quien quiera puede pegar el texto en su notita;
-queda guardado solo en su dispositivo.
+sitio o aplicación. Cada notita enlaza al versículo oficial.
 
 ## Cambiar citas o botones
 

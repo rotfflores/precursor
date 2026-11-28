@@ -74,11 +74,5 @@
   const enlaceBiblia = codigo =>
     'https://www.jw.org/finder?srcid=jwlshare&wtlocale=S&prefer=lang&bible=' + codigo + '&pub=nwtsty';
 
-  /* Para copiar o compartir una notita: la cita y el enlace oficial. */
-  function textoPlano(clave) {
-    const [cita, codigo, resumen] = window.TEXTOS[clave];
-    return `📖 ${cita}\n${resumen}\nLéelo en la Traducción del Nuevo Mundo:\n${enlaceBiblia(codigo)}`;
-  }
-
-  window.Comun = { Almacen, el, avisar, copiar, enlaceBiblia, textoPlano };
+  window.Comun = { Almacen, el, avisar, copiar, enlaceBiblia };
 })();

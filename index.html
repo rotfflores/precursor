@@ -9,8 +9,9 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>🫙</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/notita.css">
 </head>
 <body>
   <header class="barra">
@@ -43,32 +44,45 @@
 
   </main>
 
-  <dialog id="nota" class="nota" aria-labelledby="nota-titulo nota-cita">
-    <article class="papel desdoblar" id="papel">
-      <button type="button" class="cerrar" data-accion="cerrar" aria-label="Cerrar la notita">×</button>
-      <p class="nota-titulo" id="nota-titulo"></p>
-      <h3 class="nota-cita" id="nota-cita"></h3>
-      <p class="nota-version">Traducción del Nuevo Mundo</p>
+  <dialog id="nota" class="nota" aria-labelledby="nota-cita">
+    <div class="resplandor" aria-hidden="true"></div>
+    <div class="destellos" id="destellos" aria-hidden="true"></div>
 
-      <blockquote id="nota-mio" hidden></blockquote>
-      <p class="nota-resumen"><span>En pocas palabras</span> <span id="nota-resumen"></span></p>
+    <!-- Filtro que le da al papel su orilla rasgada -->
+    <svg class="filtros" aria-hidden="true">
+      <filter id="rasgado" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="11"/>
+        <feDisplacementMap in="SourceGraphic" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </svg>
 
-      <a class="leer" id="nota-enlace" target="_blank" rel="noopener">📖 Leer el texto en mi Biblia (TNM)</a>
+    <article class="pergamino" id="papel">
+      <button type="button" class="cerrar" data-accion="cerrar" aria-label="Cerrar la notita">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <span class="sello" aria-hidden="true"><span id="nota-sello"></span></span>
+      <div class="rodillo arriba" aria-hidden="true"></div>
 
-      <details class="pegar" id="nota-pegar">
-        <summary id="nota-pegar-titulo">Pegar el texto en esta notita</summary>
-        <p>Copia el versículo desde JW Library y pégalo aquí. Se guarda solo en este dispositivo y aparecerá cada vez que salga esta cita.</p>
-        <textarea id="nota-campo" rows="4" aria-label="Texto del versículo copiado de tu Biblia"></textarea>
-        <button type="button" class="btn" data-accion="fijar">Guardar texto</button>
-      </details>
+      <div class="papiro">
+        <div class="fondo-papiro" aria-hidden="true"></div>
+        <div class="hoja-nota" id="hoja-nota" tabindex="-1" autofocus>
+          <h3 class="nota-cita" id="nota-cita"></h3>
+          <svg class="adorno" viewBox="0 0 240 20" aria-hidden="true">
+            <path d="M8 10h78c10 0 12-7 20-7M232 10h-78c-10 0-12-7-20-7M86 10c10 0 12 7 20 7M154 10c-10 0-12 7-20 7"/>
+            <path class="lleno" d="m120 3 6 7-6 7-6-7z"/>
+            <circle class="lleno" cx="5" cy="10" r="2"/><circle class="lleno" cx="235" cy="10" r="2"/>
+          </svg>
 
-      <p class="nota-idea" id="nota-idea"></p>
-      <div class="acciones">
-        <button type="button" class="btn principal" data-accion="otra">Otra notita</button>
-        <button type="button" class="btn" data-accion="guardar" id="nota-guardar">♡ Guardar</button>
-        <button type="button" class="btn" data-accion="copiar" id="nota-copiar">Copiar</button>
-        <button type="button" class="btn" data-accion="compartir" id="nota-compartir" hidden>Compartir</button>
+          <p class="nota-resumen"><span>En pocas palabras</span><span id="nota-resumen"></span></p>
+
+          <a class="leer" id="nota-enlace" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4.5H8a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2.5zM21.5 4.5H16a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h6.5z"/></svg>
+            <span>Leer el texto bíblico</span>
+          </a>
+        </div>
       </div>
+
+      <div class="rodillo abajo" aria-hidden="true"></div>
     </article>
   </dialog>
 
@@ -77,6 +91,9 @@
   <footer class="pie">
     <p>Proyecto personal y no oficial; no está afiliado a jw.org ni a Watch Tower. Para estudiar los textos, usa tu Biblia y las publicaciones oficiales.</p>
     <p>Los textos se leen en la Traducción del Nuevo Mundo, directamente en jw.org o JW Library. Las frases «En pocas palabras» son resúmenes propios, no citas de la Biblia.</p>
+    <p>Esta página es un regalo para los precursores; por lo tanto, no se encuentra a la venta.</p>
+    <p>En las notitas no se usaron los textos bíblicos debido a los <a href="https://www.jw.org/es/condiciones-de-uso/" target="_blank" rel="noopener">términos y condiciones de uso de jw.org</a>.</p>
+    <p>Para más información, contacta al desarrollador: <a href="tel:+526182051723">+52 618 205 1723</a> · <a href="https://wa.me/526182051723" target="_blank" rel="noopener">WhatsApp</a></p>
   </footer>
 
   <script src="js/versiculos.js"></script>

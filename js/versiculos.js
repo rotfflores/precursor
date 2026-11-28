@@ -117,142 +117,67 @@ window.TEXTOS = {
 
 /*
  * Botones del frasco. Para agregar una cita a un sentimiento, añade su clave
- * en "textos". "ideas" son sugerencias que se muestran al azar bajo la cita.
+ * en "textos".
  */
 window.SENTIMIENTOS = [
   {
     id: 'triste', emoji: '😢', boton: 'Me siento triste', titulo: 'Para tu tristeza', color: '#9ec9f5',
-    textos: ['sal34_18', 'sal147_3', 'co2_1_3', 'mat5_4', 'sal30_5', 'apo21_4', 'sal94_19', 'sal42_11'],
-    ideas: [
-      'Cuéntale a Jehová en oración exactamente cómo te sientes. No tienes que usar palabras perfectas.',
-      'Busca hoy a un hermano o hermana de confianza. Compartir la carga la hace más ligera.',
-      'Si la tristeza lleva semanas o sientes que no puedes más, habla con alguien cercano, con los ancianos y con un profesional de la salud. Pedir ayuda es de valientes.'
-    ]
+    textos: ['sal34_18', 'sal147_3', 'co2_1_3', 'mat5_4', 'sal30_5', 'apo21_4', 'sal94_19', 'sal42_11']
   },
   {
     id: 'desanimado', emoji: '😔', boton: 'Me siento desanimado', titulo: 'Para el desánimo', color: '#ffd36e',
-    textos: ['isa41_10', 'gal6_9', 'jos1_9', 'heb6_10', 'sal55_22', 'co2_4_16', 'rom15_13', 'co1_15_58'],
-    ideas: [
-      'Recuerda una experiencia bonita que hayas vivido en el precursorado y vuelve a saborearla.',
-      'Sal al ministerio con alguien que te anime. La buena compañía contagia.',
-      'Ponte hoy una meta pequeña y alcanzable. Cada paso cuenta.'
-    ]
+    textos: ['isa41_10', 'gal6_9', 'jos1_9', 'heb6_10', 'sal55_22', 'co2_4_16', 'rom15_13', 'co1_15_58']
   },
   {
     id: 'cansado', emoji: '🥱', boton: 'Me siento cansado', titulo: 'Para el cansancio', color: '#c3e6a8',
-    textos: ['mat11_28', 'isa40_29', 'isa40_31', 'mat11_29', 'flp4_13', 'co2_4_7', 'sal73_26', 'sal55_22'],
-    ideas: [
-      'Descansar también es parte de aguantar. Revisa tu horario y date un respiro sin culpa.',
-      'Pide a Jehová fuerzas para hoy, solo para hoy.',
-      'Alterna formas de predicar más descansadas, como cartas, llamadas o el carrito.'
-    ]
+    textos: ['mat11_28', 'isa40_29', 'isa40_31', 'mat11_29', 'flp4_13', 'co2_4_7', 'sal73_26', 'sal55_22']
   },
   {
     id: 'ansioso', emoji: '😰', boton: 'Tengo ansiedad o preocupación', titulo: 'Para la ansiedad', color: '#d7c3f7',
-    textos: ['flp4_6', 'ped1_5_7', 'mat6_34', 'pro12_25', 'luc12_25', 'isa26_3', 'jua14_27', 'sal94_19', 'sal55_22'],
-    ideas: [
-      'Respira despacio tres veces y entrégale a Jehová esa preocupación, una por una.',
-      'Separa lo que sí puedes resolver hoy de lo que no. Atiende solo lo primero.',
-      'Si la ansiedad no te deja dormir o seguir con tu día, consulta a un profesional de la salud.'
-    ]
+    textos: ['flp4_6', 'ped1_5_7', 'mat6_34', 'pro12_25', 'luc12_25', 'isa26_3', 'jua14_27', 'sal94_19', 'sal55_22']
   },
   {
     id: 'solo', emoji: '🌙', boton: 'Me siento solo', titulo: 'Cuando hay soledad', color: '#a9e4de',
-    textos: ['sal27_10', 'jua16_32', 'heb13_5', 'deu31_8', 'sal145_18', 'isa41_13', 'stg4_8', 'sal34_18'],
-    ideas: [
-      'Envía un mensaje a alguien de la congregación. Quizás también necesita saber de ti.',
-      'Invita a un hermano a predicar o a tomar algo después del ministerio.',
-      'Habla con Jehová como con un amigo cercano mientras caminas.'
-    ]
+    textos: ['sal27_10', 'jua16_32', 'heb13_5', 'deu31_8', 'sal145_18', 'isa41_13', 'stg4_8', 'sal34_18']
   },
   {
     id: 'miedo', emoji: '😨', boton: 'Tengo miedo', titulo: 'Para tener valor', color: '#ffb3a0',
-    textos: ['isa41_10', 'isa41_13', 'sal56_3', 'sal27_1', 'pro29_25', 'ti2_1_7', 'heb13_6', 'sal118_6', 'jos1_9'],
-    ideas: [
-      'Haz una oración corta y silenciosa justo antes de dar ese paso.',
-      'Piensa en alguna vez en que Jehová te ayudó a vencer un temor.',
-      'Prepara y practica tu presentación con un compañero.'
-    ]
+    textos: ['isa41_10', 'isa41_13', 'sal56_3', 'sal27_1', 'pro29_25', 'ti2_1_7', 'heb13_6', 'sal118_6', 'jos1_9']
   },
   {
     id: 'rechazo', emoji: '🚪', boton: 'Me rechazan al predicar', titulo: 'Cuando no te escuchan', color: '#ffc48c',
-    textos: ['mat5_11', 'jua15_18', 'jua15_20', 'hch5_41', 'ecl11_6', 'co1_3_6', 'isa52_7', 'mat24_14', 'co1_15_58'],
-    ideas: [
-      'El rechazo no es personal. Tu fidelidad ya alegra el corazón de Jehová.',
-      'No sabes qué semilla va a brotar. La siguiente puerta puede ser distinta.',
-      'Ríanse juntos de las puertas difíciles y sigan con buen ánimo.'
-    ]
+    textos: ['mat5_11', 'jua15_18', 'jua15_20', 'hch5_41', 'ecl11_6', 'co1_3_6', 'isa52_7', 'mat24_14', 'co1_15_58']
   },
   {
     id: 'culpable', emoji: '💔', boton: 'Me siento culpable', titulo: 'Jehová perdona', color: '#f7b7d2',
-    textos: ['sal103_12', 'isa1_18', 'jn1_3_19', 'jn1_1_9', 'sal86_5', 'pro28_13', 'isa55_7', 'miq7_18'],
-    ideas: [
-      'Ora con franqueza y confía en que Jehová perdona de verdad.',
-      'Si algo pesa mucho en tu conciencia, los ancianos quieren ayudarte.',
-      'Trátate con la misma compasión con la que tratarías a un buen amigo.'
-    ]
+    textos: ['sal103_12', 'isa1_18', 'jn1_3_19', 'jn1_1_9', 'sal86_5', 'pro28_13', 'isa55_7', 'miq7_18']
   },
   {
     id: 'insuficiente', emoji: '🌱', boton: 'Siento que no hago suficiente', titulo: 'Tu esfuerzo vale', color: '#b9e8b9',
-    textos: ['heb6_10', 'co2_8_12', 'mar12_43', 'luc12_6', 'mat10_31', 'gal6_4', 'sal139_14', 'jn1_3_19'],
-    ideas: [
-      'Jehová mira lo que das de corazón, no cómo te comparas con otros.',
-      'Anota tres cosas buenas que hiciste esta semana, por pequeñas que parezcan.',
-      'Ajusta tus metas a tus circunstancias reales. Eso es sabiduría, no fracaso.'
-    ]
+    textos: ['heb6_10', 'co2_8_12', 'mar12_43', 'luc12_6', 'mat10_31', 'gal6_4', 'sal139_14', 'jn1_3_19']
   },
   {
     id: 'enfermo', emoji: '🤒', boton: 'Me siento enfermo', titulo: 'En la enfermedad', color: '#bfe0ff',
-    textos: ['sal41_3', 'isa33_24', 'co2_12_9', 'sal73_26', 'job33_25', 'apo21_4', 'co2_4_16'],
-    ideas: [
-      'Cuida tu salud y sigue las indicaciones médicas. Tu cuerpo también necesita atención.',
-      'Imagínate en el nuevo mundo, con salud completa. ¿Qué harás primero?',
-      'Hoy puede bastar una carta o una llamada. Haz lo que puedas con paz.'
-    ]
+    textos: ['sal41_3', 'isa33_24', 'co2_12_9', 'sal73_26', 'job33_25', 'apo21_4', 'co2_4_16']
   },
   {
     id: 'dinero', emoji: '👛', boton: 'Me preocupa el dinero', titulo: 'Jehová cuida de ti', color: '#d9e89a',
-    textos: ['mat6_33', 'sal37_25', 'mat6_31', 'flp4_19', 'ti1_6_8', 'luc12_24', 'heb13_5', 'pro3_5'],
-    ideas: [
-      'Haz un presupuesto sencillo: ver los números en papel quita parte del miedo.',
-      'Repasa cómo Jehová te ha sostenido hasta hoy.',
-      'Pide consejo a precursores con experiencia sobre cómo simplificar la vida.'
-    ]
+    textos: ['mat6_33', 'sal37_25', 'mat6_31', 'flp4_19', 'ti1_6_8', 'luc12_24', 'heb13_5', 'pro3_5']
   },
   {
     id: 'duelo', emoji: '🕊️', boton: 'Extraño a un ser querido', titulo: 'La esperanza de volver a verse', color: '#cfd8ff',
-    textos: ['jua5_28', 'hch24_15', 'isa25_8', 'jua11_25', 'job14_14', 'co1_15_26', 'isa26_19', 'apo21_4'],
-    ideas: [
-      'Llorar no es falta de fe. Jesús también lloró.',
-      'Comparte un recuerdo bonito de esa persona con alguien que quiera escucharte.',
-      'Visualiza el momento del reencuentro y cuéntaselo a Jehová.'
-    ]
+    textos: ['jua5_28', 'hch24_15', 'isa25_8', 'jua11_25', 'job14_14', 'co1_15_26', 'isa26_19', 'apo21_4']
   },
   {
     id: 'enojo', emoji: '😤', boton: 'Estoy molesto u ofendido', titulo: 'Para recuperar la paz', color: '#ffab91',
-    textos: ['col3_13', 'pro19_11', 'efe4_26', 'sal37_8', 'pro15_1', 'rom12_18', 'mat6_14', 'stg1_19'],
-    ideas: [
-      'Date un momento antes de responder. Una caminata ayuda mucho.',
-      'Pregúntate si puedes pasarlo por alto; si no, habla con calma y a solas.',
-      'Ora por la persona que te ofendió. Poco a poco cambia el corazón.'
-    ]
+    textos: ['col3_13', 'pro19_11', 'efe4_26', 'sal37_8', 'pro15_1', 'rom12_18', 'mat6_14', 'stg1_19']
   },
   {
     id: 'guia', emoji: '🧭', boton: 'Necesito dirección', titulo: 'Para decidir bien', color: '#b5dcf0',
-    textos: ['pro3_5', 'stg1_5', 'sal32_8', 'isa30_21', 'sal119_105', 'pro16_3', 'isa48_17'],
-    ideas: [
-      'Pide sabiduría en oración e investiga qué principios bíblicos aplican.',
-      'Busca en la Biblioteca en línea lo que se ha publicado sobre tu situación.',
-      'Consulta a alguien maduro antes de decidir.'
-    ]
+    textos: ['pro3_5', 'stg1_5', 'sal32_8', 'isa30_21', 'sal119_105', 'pro16_3', 'isa48_17']
   },
   {
     id: 'feliz', emoji: '😊', boton: '¡Estoy feliz y agradecido!', titulo: 'Comparte tu gozo', color: '#ffe27a',
-    textos: ['sal100_2', 'neh8_10', 'flp4_4', 'sal34_8', 'sal92_1', 'tes5_16', 'sal40_5'],
-    ideas: [
-      'Da gracias a Jehová por algo concreto que pasó hoy.',
-      'Tu alegría puede levantar a otro precursor. Escríbele.',
-      'Apunta esta bendición para recordarla en un día difícil.'
-    ]
+    textos: ['sal100_2', 'neh8_10', 'flp4_4', 'sal34_8', 'sal92_1', 'tes5_16', 'sal40_5']
   }
 ];

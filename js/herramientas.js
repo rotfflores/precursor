@@ -2,10 +2,9 @@
 (function () {
   'use strict';
 
-  const { Almacen, el, avisar, copiar, enlaceBiblia, textoPlano } = window.Comun;
+  const { Almacen, el, avisar, copiar } = window.Comun;
   const D = window.Datos;
   const U = window.UI;
-  const TEXTOS = window.TEXTOS;
   const TEXTO_DIARIO = 'https://wol.jw.org/es/wol/h/r4/lp-s';
   const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
   const $ = id => document.getElementById(id);
@@ -513,37 +512,10 @@
     return [U.cabecera('Informe mensual', 'Revísalo y envíalo como acostumbres.'), el('div', { class: 'rejilla' }, editor, vista)];
   }
 
-  /* ---------- Notitas guardadas ---------- */
-  function panelGuardadas() {
-    const propios = D.objeto('mis-textos');
-    const guardadas = D.lista('guardadas').filter(g => TEXTOS[g.clave]);
-    const titulo = U.cabecera('Notitas guardadas', 'Las citas que quieres tener a la mano.');
-    if (!guardadas.length) {
-      return [titulo, U.tarjeta({}, U.vacio('corazon', 'Aún no guardas notitas', 'Cuando una te toque el corazón, pulsa «Guardar» y aparecerá aquí.',
-        U.boton('Ir al frasco', () => { window.location.href = 'index.html'; }, { tipo: 'principal' })))];
-    }
-    return [titulo, el('div', { class: 'guardadas' }, guardadas.map(g => {
-      const s = window.SENTIMIENTOS.find(x => x.id === g.sentimiento) || window.SENTIMIENTOS[0];
-      const [cita, codigo, resumen] = TEXTOS[g.clave];
-      return el('article', { class: 'guardada', style: `--tono:${s.color}` },
-        el('span', { class: 'categoria' }, el('i', { 'aria-hidden': 'true' }), s.titulo),
-        el('h4', {}, cita),
-        el('p', {}, propios[g.clave] ? `«${propios[g.clave]}»` : resumen),
-        el('footer', {},
-          U.enlace('Leer en la TNM', enlaceBiblia(codigo), { tipo: 'chico principal', ico: 'externo' }),
-          U.botonIcono('copiar', `Copiar ${cita}`, async () => avisar(await copiar(textoPlano(g.clave)) ? 'Cita copiada' : 'No se pudo copiar')),
-          U.botonIcono('basura', `Quitar ${cita}`, () => {
-            Almacen.guardar('guardadas', D.lista('guardadas').filter(x => x.clave !== g.clave));
-            pintar();
-            avisar('Notita quitada');
-          }, { tipo: 'peligro' })));
-    }))];
-  }
-
   /* ---------- Ajustes y respaldo ---------- */
   const RESPALDO = {
     ajustes: 'objeto', registros: 'lista', previas: 'objeto', crono: 'objeto', visitas: 'lista', semana: 'lista',
-    rutina: 'objeto', informes: 'objeto', guardadas: 'lista', 'mis-textos': 'objeto'
+    rutina: 'objeto', informes: 'objeto'
   };
 
   function exportar() {
@@ -616,9 +588,9 @@
             opcion('Restaurar copia', 'Para recuperar datos o pasarlos a otro dispositivo.', U.boton('Restaurar', () => archivo.click(), { ico: 'subir' })),
             archivo),
           U.tarjeta({ titulo: 'Zona de cuidado', clase: 'zona-peligro' },
-            opcion('Borrar todos mis datos', 'Horas, revisitas, rutina y notitas guardadas.', U.boton('Borrar', async () => {
-              if (!await U.confirmar({ titulo: 'Borrar todos los datos', texto: 'Se borrarán tus horas, revisitas, rutina y notitas guardadas. No se puede deshacer.', accion: 'Borrar todo' })) return;
-              [...Object.keys(RESPALDO), 'bolsas'].forEach(k => Almacen.borrar(k));
+            opcion('Borrar todos mis datos', 'Horas, revisitas, plan semanal y rutina.', U.boton('Borrar', async () => {
+              if (!await U.confirmar({ titulo: 'Borrar todos los datos', texto: 'Se borrarán tus horas, revisitas, plan semanal y rutina. No se puede deshacer.', accion: 'Borrar todo' })) return;
+              [...Object.keys(RESPALDO), 'bolsas', 'guardadas', 'mis-textos'].forEach(k => Almacen.borrar(k));
               pintar();
               avisar('Datos borrados');
             }, { tipo: 'peligro', ico: 'basura' })))))
@@ -636,7 +608,6 @@
     ]],
     ['Personal', [
       ['rutina', 'Rutina espiritual', 'libro', panelRutina],
-      ['guardadas', 'Notitas guardadas', 'corazon', panelGuardadas],
       ['ajustes', 'Ajustes', 'ajustes', panelAjustes]
     ]]
   ];
@@ -712,8 +683,7 @@
     pintarEstadoCrono();
   }
 
-  /* Si se guarda una notita en otra pestaña, o se vuelve con «Atrás», mostrar lo más reciente. */
-  window.addEventListener('storage', () => { if (activa === 'guardadas') pintar(); });
+  /* Al volver con «Atrás», mostrar lo más reciente. */
   window.addEventListener('pageshow', e => { if (e.persisted) pintar(); });
 
   pintar();
