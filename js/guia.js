@@ -17,7 +17,7 @@
     herramientas: [
       { en: '#app-rapidas', titulo: 'Anota tu tiempo', texto: 'Con «Anotar tiempo» registras tus horas. El cronómetro las mide mientras predicas.' },
       { en: '#pestanas', titulo: 'El menú', texto: 'Toca una opción para abrir cada herramienta.' },
-      { en: '#tab-progreso', titulo: 'Mis horas', texto: 'Muestra tu avance frente a la meta anual y mensual.' },
+      { en: '#llevas', titulo: 'Lo que llevas', texto: 'En «Inicio» ves tus horas del mes y del año, y para qué sirve cada apartado.' },
       { en: '#tab-informe', titulo: 'Informe', texto: 'Revisa los datos del mes y copia o comparte tu informe.' },
       { en: '#tab-ajustes', titulo: 'Ajustes y respaldo', texto: 'Cambia tus metas y descarga una copia. Tus datos se guardan solo en este dispositivo.' }
     ]

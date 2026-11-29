@@ -45,6 +45,42 @@
     horas.focus();
   }
 
+  /* ---------- Inicio: lo que se lleva y para qué sirve cada apartado ---------- */
+  function panelInicio() {
+    const a = D.ajustes();
+    const f = D.hoy();
+    const p = D.progreso(D.anioServicio(f));
+
+    const marcador = (rotulo, min, meta) => el('div', {},
+      el('small', {}, rotulo),
+      el('p', { class: 'cifra-grande' }, D.horas(min)),
+      U.medidor(meta ? min / meta : 0, { tono: meta && min >= meta ? 'bien' : '' }),
+      el('p', { class: 'suave' }, !meta ? 'Sin meta' : min >= meta
+        ? `Meta de ${D.horas(meta)} alcanzada`
+        : `Meta: ${D.horas(meta)}. Faltan ${D.horas(meta - min)}.`));
+
+    const llevas = U.tarjeta({ titulo: 'Llevas hasta hoy', subtitulo: 'Según las horas que has anotado.', clase: 'c12' },
+      el('div', { class: 'llevas' },
+        marcador(D.mayuscula(D.nombreMes(f)), D.sumar(D.delMes(f)), a.metaMensual * 60),
+        marcador(`Año de servicio ${p.anio}`, p.total, p.meta)));
+    llevas.id = 'llevas';
+
+    const apartados = U.tarjeta({ titulo: '¿Para qué sirve cada apartado?', subtitulo: 'Toca uno para abrirlo.', clase: 'c12' },
+      el('ul', { class: 'apartados' }, PESTANAS.filter(([id]) => id !== 'inicio').map(([id, nombre, ico, , sirve]) => el('li', {},
+        el('button', {
+          type: 'button',
+          onclick: () => { abrir(id); $(`tab-${id}`).focus({ preventScroll: true }); }
+        },
+          el('span', { class: 'indicador-ico' }, U.icono(ico)),
+          el('span', { class: 'crece' }, el('strong', {}, nombre), el('small', {}, sirve)),
+          U.icono('derecha'))))));
+
+    return [
+      U.cabecera('Inicio', 'Tus horas y lo que encontrarás aquí.'),
+      el('div', { class: 'rejilla' }, llevas, apartados)
+    ];
+  }
+
   /* ---------- Mis horas ---------- */
   function panelProgreso() {
     const a = D.ajustes();
@@ -598,29 +634,40 @@
   }
 
   /* ---------- Menú y cabecera ---------- */
+  /* Cada apartado: [id, nombre, icono, panel, para qué sirve]. */
   const MENU = [
+    ['', [
+      ['inicio', 'Inicio', 'casa', panelInicio]
+    ]],
     ['Ministerio', [
-      ['progreso', 'Mis horas', 'barras', panelProgreso],
-      ['cronometro', 'Cronómetro', 'cronometro', panelCronometro],
-      ['visitas', 'Revisitas y cursos', 'personas', panelVisitas],
-      ['semana', 'Mi semana', 'calendario', panelSemana],
-      ['informe', 'Informe', 'informe', panelInforme]
+      ['progreso', 'Mis horas', 'barras', panelProgreso,
+        'Anota y revisa tus horas, y mira cómo vas frente a tu meta del mes y del año.'],
+      ['cronometro', 'Cronómetro', 'cronometro', panelCronometro,
+        'Mide tu tiempo mientras predicas y anótalo con un toque.'],
+      ['visitas', 'Revisitas y cursos', 'personas', panelVisitas,
+        'Guarda a quién volver a visitar, cuándo y de qué hablar.'],
+      ['semana', 'Mi semana', 'calendario', panelSemana,
+        'Reparte tus horas entre los días y comprueba si el plan alcanza tu meta.'],
+      ['informe', 'Informe', 'informe', panelInforme,
+        'Prepara tu informe del mes para copiarlo o compartirlo.']
     ]],
     ['Personal', [
-      ['rutina', 'Rutina espiritual', 'libro', panelRutina],
-      ['ajustes', 'Ajustes', 'ajustes', panelAjustes]
+      ['rutina', 'Rutina espiritual', 'libro', panelRutina,
+        'Marca cada día tu oración, lectura y estudio, y sigue tu constancia.'],
+      ['ajustes', 'Ajustes', 'ajustes', panelAjustes,
+        'Pon tu nombre y tus metas, y guarda una copia de tus datos.']
     ]]
   ];
   const PESTANAS = MENU.flatMap(([, items]) => items);
 
-  let activa = Almacen.leer('pestana', 'progreso');
-  if (!PESTANAS.some(p => p[0] === activa)) activa = 'progreso';
+  /* Al entrar en las herramientas siempre se empieza por el inicio. */
+  let activa = 'inicio';
 
   const menu = $('pestanas');
   const vista = $('paneles');
 
   MENU.forEach(([grupo, items]) => {
-    menu.append(el('span', { class: 'menu-grupo', role: 'presentation' }, grupo));
+    if (grupo) menu.append(el('span', { class: 'menu-grupo', role: 'presentation' }, grupo));
     items.forEach(([id, texto, ico]) => menu.append(
       el('button', { type: 'button', role: 'tab', id: `tab-${id}`, 'aria-controls': 'paneles', onclick: () => abrir(id) },
         U.icono(ico), el('span', {}, texto), id === 'cronometro' ? el('i', { class: 'activo', id: 'crono-punto', hidden: true, title: 'Cronómetro en curso' }) : null)));
@@ -656,7 +703,6 @@
   function abrir(id) {
     const cambia = id !== activa;
     activa = id;
-    Almacen.guardar('pestana', id);
     pintar();
     if (cambia) {
       vista.classList.remove('entrar');

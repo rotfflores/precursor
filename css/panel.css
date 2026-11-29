@@ -141,6 +141,19 @@
 .vacio strong { font-size: .98rem; }
 .taller .vacio p { max-width: 42ch; color: var(--p-tinta-3); font-size: .84rem; margin-bottom: 6px; }
 
+/* ---------- Inicio ---------- */
+.llevas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.llevas > div { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 14px; background: var(--p-sup-2); border: 1px solid var(--p-borde); }
+.llevas small { font-size: .76rem; font-weight: 600; color: var(--p-tinta-2); }
+.taller .llevas .cifra-grande { font-size: clamp(1.5rem, 7cqi, 2.5rem); color: var(--p-marca); }
+.apartados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.apartados button { display: flex; align-items: center; gap: 12px; width: 100%; height: 100%; padding: 13px 14px; border: 1px solid var(--p-borde);
+  border-radius: 12px; background: var(--p-sup); text-align: left; transition: border-color .15s, background .15s; }
+.apartados button:hover { border-color: var(--p-marca-2); background: var(--p-sup-2); }
+.apartados strong { display: block; font-size: .9rem; font-weight: 650; }
+.apartados small { display: block; font-size: .8rem; line-height: 1.4; color: var(--p-tinta-3); }
+.apartados button > .ico { width: 16px; height: 16px; color: var(--p-tinta-3); }
+
 /* ---------- Avance ---------- */
 .resumen { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; flex: 1; }
 .resumen > div:last-child { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 12px; }
@@ -310,10 +323,12 @@
   .plan li { grid-template-columns: 1fr auto; gap: 6px 12px; }
   .plan-barra { grid-column: 1 / -1; order: 3; }
   .selector-mes { width: 100%; }
+  .apartados { grid-template-columns: minmax(0, 1fr); }
+  .llevas > div { padding: 12px; }
 }
 @media (max-width: 920px) {
   .app-cuerpo { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  /* Menú en dos filas (cuatro y tres), a todo lo ancho. */
+  /* Menú en dos filas de cuatro, a todo lo ancho. */
   .app-menu { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px;
     margin: 0 calc(-1 * clamp(14px, 3vw, 36px)); padding: 8px; border-width: 0 0 1px; border-radius: 0; }
   .menu-grupo { display: none; }
