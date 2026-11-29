@@ -9,6 +9,7 @@ dialog.bienvenida::backdrop { background: rgba(9, 16, 28, .8); backdrop-filter: 
 .bienvenida-caja { padding: 22px 22px 24px; }
 .bienvenida-frasco { display: inline-block; font-size: 3.4rem; line-height: 1; filter: drop-shadow(0 0 18px rgba(255, 207, 130, .75));
   animation: bienvenida-flota 3.2s ease-in-out infinite; }
+.bienvenida-nombre { margin: 8px 0 2px; font: 700 1.55rem/1.2 var(--titulo); color: #ffd58a; }
 .bienvenida-sobre { margin: 6px 0 0; font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
 .bienvenida h2 { margin: 0 0 4px; font: 700 2.7rem/1.05 var(--mano); }
 .bienvenida h2 span { color: var(--miel); }
@@ -29,6 +30,7 @@ dialog.bienvenida::backdrop { background: rgba(9, 16, 28, .8); backdrop-filter: 
   .bienvenida-caja { padding: 14px 18px 16px; }
   .bienvenida-frasco { font-size: 2.4rem; }
   .bienvenida h2 { font-size: 2.1rem; }
+  .bienvenida-nombre { margin-top: 4px; font-size: 1.3rem; }
   .bienvenida-texto { margin-bottom: 10px; }
   .bienvenida ul { gap: 6px; margin-bottom: 12px; }
   .bienvenida li { padding: 7px 12px; }

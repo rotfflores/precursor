@@ -45,6 +45,57 @@
     horas.focus();
   }
 
+  /* ---------- Horas que ya se llevan ---------- */
+  function horasQueLlevo(alCerrar) {
+    const hoy = D.hoy();
+    const anio = D.anioServicio(hoy);
+    const mes = hoy.toLocaleDateString('es', { month: 'long' });
+    const anotadas = D.sumar(D.registrosEntre(D.inicioAnio(anio), D.finAnio(anio)));
+    const anotadasMes = D.sumar(D.delMes(hoy));
+    const { nombre } = D.ajustes();
+    const casilla = (campo, max, ejemplo) =>
+      U.entrada(campo, 'number', { min: 0, max, step: 'any', inputmode: 'decimal', placeholder: ejemplo });
+    const total = casilla('total', 3000, 'Ejemplo: 120');
+    let dialogo;
+    const form = U.formulario(datos => {
+      const minutos = campo => Math.round(D.numero(datos.get(campo), -1) * 60);
+      const min = minutos('total');
+      if (min < 0) return avisar('Escribe tus horas o toca «Agregar más tarde»');
+      const minMes = datos.get('mes') ? minutos('mes') : anotadasMes;
+      if (minMes < anotadasMes) return avisar(`En ${mes} ya tienes ${D.horas(anotadasMes)} anotadas: escribe esa cantidad o más`);
+      const nuevasDelMes = minMes - anotadasMes;
+      const minimo = anotadas + nuevasDelMes;
+      if (min < minimo) return avisar(`El total del año incluye las de ${mes}: escribe ${D.horas(minimo)} o más`);
+      /* Las del mes se anotan como registro (cuentan en el mes y en el informe);
+         el resto del año se guarda como «Horas anteriores». */
+      if (nuevasDelMes) D.agregarRegistro({ fecha: D.iso(hoy), min: nuevasDelMes, credito: 0, nota: 'Horas que ya llevaba este mes' });
+      Almacen.guardar('previas', { ...D.objeto('previas'), [anio]: min - minimo });
+      dialogo.close();
+      pintar();
+      avisar('Horas guardadas');
+    },
+      el('p', { class: 'modal-texto' }, `Cuenta todas las de este año de servicio, desde septiembre de ${anio - 1}.`),
+      el('div', { class: 'campos' },
+        U.campo('Horas del año de servicio', total, 'ancho'),
+        U.campo(`De esas, las de ${mes} (opcional)`, casilla('mes', 744, 'Ejemplo: 35'), 'ancho')),
+      el('div', { class: 'modal-pie' },
+        U.boton('Agregar más tarde', () => dialogo.close()),
+        U.boton('Guardar', null, { tipo: 'principal', ico: 'check', enviar: true })));
+    dialogo = U.ventana(`${nombre ? `${nombre}, ¿cuántas` : '¿Cuántas'} horas llevas hasta ahora?`, form);
+    dialogo.addEventListener('close', () => {
+      Almacen.guardar('preguntaHoras', true);
+      if (alCerrar) alCerrar();
+    });
+    total.focus();
+  }
+
+  /* Se pregunta solo la primera vez que se entra; después queda el botón en «Inicio». */
+  window.preguntarHoras = continuar => {
+    const sinHoras = D.objeto('previas')[D.anioServicio(D.hoy())] === undefined;
+    if (sinHoras && !Almacen.leer('preguntaHoras', false)) horasQueLlevo(continuar);
+    else continuar();
+  };
+
   /* ---------- Inicio: lo que se lleva y para qué sirve cada apartado ---------- */
   function panelInicio() {
     const a = D.ajustes();
@@ -62,7 +113,10 @@
     const llevas = U.tarjeta({ titulo: 'Llevas hasta hoy', subtitulo: 'Según las horas que has anotado.', clase: 'c12' },
       el('div', { class: 'llevas' },
         marcador(D.mayuscula(D.nombreMes(f)), D.sumar(D.delMes(f)), a.metaMensual * 60),
-        marcador(`Año de servicio ${p.anio}`, p.total, p.meta)));
+        marcador(`Año de servicio ${p.anio}`, p.total, p.meta)),
+      D.objeto('previas')[p.anio] === undefined
+        ? el('div', { class: 'fila' }, U.boton('Agregar las horas que ya llevo', () => horasQueLlevo(), { ico: 'mas', id: 'agregar-llevo' }))
+        : null);
     llevas.id = 'llevas';
 
     const apartados = U.tarjeta({ titulo: '¿Para qué sirve cada apartado?', subtitulo: 'Toca uno para abrirlo.', clase: 'c12' },
@@ -626,7 +680,7 @@
           U.tarjeta({ titulo: 'Zona de cuidado', clase: 'zona-peligro' },
             opcion('Borrar todos mis datos', 'Horas, revisitas, plan semanal y rutina.', U.boton('Borrar', async () => {
               if (!await U.confirmar({ titulo: 'Borrar todos los datos', texto: 'Se borrarán tus horas, revisitas, plan semanal y rutina. No se puede deshacer.', accion: 'Borrar todo' })) return;
-              [...Object.keys(RESPALDO), 'bolsas', 'guardadas', 'mis-textos'].forEach(k => Almacen.borrar(k));
+              [...Object.keys(RESPALDO), 'bolsas', 'guardadas', 'mis-textos', 'preguntaHoras'].forEach(k => Almacen.borrar(k));
               pintar();
               avisar('Datos borrados');
             }, { tipo: 'peligro', ico: 'basura' })))))

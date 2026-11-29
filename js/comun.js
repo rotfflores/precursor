@@ -4,6 +4,8 @@
 
   const PREFIJO = 'notitas.';
   const memoria = {};
+  /* Para quién es la página: sale en la bienvenida y es el nombre inicial en Ajustes. */
+  const DESTINATARIO = 'Yazmin';
 
   const Almacen = {
     leer(clave, porDefecto) {
@@ -74,5 +76,5 @@
   const enlaceBiblia = codigo =>
     'https://www.jw.org/finder?srcid=jwlshare&wtlocale=S&prefer=lang&bible=' + codigo + '&pub=nwtsty';
 
-  window.Comun = { Almacen, el, avisar, copiar, enlaceBiblia };
+  window.Comun = { Almacen, el, avisar, copiar, enlaceBiblia, DESTINATARIO };
 })();

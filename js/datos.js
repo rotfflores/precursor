@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const { Almacen } = window.Comun;
+  const { Almacen, DESTINATARIO } = window.Comun;
 
   /* ---------- Fechas y formatos ---------- */
   const dos = n => String(n).padStart(2, '0');
@@ -30,7 +30,7 @@
   /* ---------- Datos guardados ---------- */
   const lista = clave => { const v = Almacen.leer(clave, []); return Array.isArray(v) ? v : []; };
   const objeto = clave => { const v = Almacen.leer(clave, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
-  const ajustes = () => ({ nombre: '', metaAnual: 600, metaMensual: 50, contarCredito: false, ...objeto('ajustes') });
+  const ajustes = () => ({ nombre: DESTINATARIO, metaAnual: 600, metaMensual: 50, contarCredito: false, ...objeto('ajustes') });
 
   const minutosDe = r => r.min + (ajustes().contarCredito ? r.credito || 0 : 0);
   const registrosEntre = (desde, hasta) => lista('registros').filter(r => r.fecha >= iso(desde) && r.fecha <= iso(hasta));

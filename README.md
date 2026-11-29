@@ -14,6 +14,9 @@ El frasco 3D necesita internet (carga three.js desde un CDN); sin conexión se m
 - 15 botones de sentimientos y «Sorpréndeme». No repite una cita hasta haber salido todas.
 - Cada notita: cita, resumen propio y enlace al texto en jw.org / JW Library.
 - Inicio de las herramientas: horas que llevas en el mes y en el año, y para qué sirve cada apartado.
+  La primera vez pregunta cuántas horas llevas en el año de servicio y, opcionalmente, en el mes
+  (o se agregan más tarde).
+- La bienvenida está personalizada; el nombre se cambia en `js/comun.js` (`DESTINATARIO`).
 - Mis horas (meta anual y mensual, año de servicio de septiembre a agosto).
 - Cronómetro, revisitas y cursos, plan semanal, rutina espiritual e informe mensual.
 - Ajustes y respaldo.

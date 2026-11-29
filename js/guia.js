@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const { Almacen, el } = window.Comun;
+  const { Almacen, el, DESTINATARIO } = window.Comun;
   const pagina = document.body.classList.contains('pagina-herramientas') ? 'herramientas' : 'frasco';
 
   /* Cada paso señala una parte de la página ("en"); sin ella, la tarjeta sale al centro. */
@@ -50,12 +50,13 @@
       el('div', {}, el('b', {}, nombre), el('small', {}, texto)));
     let cerrar = null;
     const comenzar = el('button', { type: 'button', class: 'btn principal', autofocus: true, onclick: () => cerrar() }, 'Comenzar');
-    cerrar = abrirVentana('bienvenida', 'bienvenida-titulo', alTerminar,
+    cerrar = abrirVentana('bienvenida', 'bienvenida-nombre bienvenida-titulo', alTerminar,
       el('div', { class: 'bienvenida-caja' },
         el('span', { class: 'bienvenida-frasco', 'aria-hidden': 'true' }, '🫙'),
+        el('p', { class: 'bienvenida-nombre', id: 'bienvenida-nombre' }, `¡Hola, ${DESTINATARIO}!`),
         el('p', { class: 'bienvenida-sobre' }, 'Te damos la bienvenida a'),
         el('h2', { id: 'bienvenida-titulo' }, 'No hay ', el('span', {}, 'vida mejor')),
-        el('p', { class: 'bienvenida-texto' }, 'Un regalo para los precursores regulares.'),
+        el('p', { class: 'bienvenida-texto' }, 'Este regalo es para ti.'),
         el('ul', {},
           rincon('💌', 'El frasco', 'Notitas según cómo te sientes'),
           rincon('🗓️', 'Herramientas', 'Horas, revisitas, informe y más')),
@@ -156,8 +157,10 @@
   }
 
   const primeraVez = () => { if (!Almacen.leer('tutoriales', {})[pagina]) tutorial(); };
+  /* En las herramientas, antes del tutorial se preguntan las horas que ya se llevan. */
+  const alEntrar = () => (window.preguntarHoras ? window.preguntarHoras(primeraVez) : primeraVez());
 
   document.querySelectorAll('[data-tutorial]').forEach(b => b.addEventListener('click', tutorial));
-  if (Almacen.leer('bienvenida', false)) primeraVez();
-  else bienvenida(primeraVez);
+  if (Almacen.leer('bienvenida', false)) alEntrar();
+  else bienvenida(alEntrar);
 })();

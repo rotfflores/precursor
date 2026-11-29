@@ -305,6 +305,7 @@
 .modal-caja > header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
 .taller .modal h3 { font-size: 1.12rem; font-weight: 700; }
 .taller .modal-texto { color: var(--p-tinta-2); }
+.taller form > .modal-texto { margin-bottom: 14px; }
 .modal-pie { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 
 /* ---------- Pantallas angostas ---------- */
