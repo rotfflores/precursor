@@ -20,8 +20,10 @@ El frasco 3D necesita internet (carga three.js desde un CDN); sin conexión se m
 - Mis horas (meta anual y mensual, año de servicio de septiembre a agosto).
 - Cronómetro, revisitas y cursos, plan semanal, rutina espiritual e informe mensual.
 - Ajustes y respaldo.
-- Bienvenida (solo la primera vez) y un tutorial la primera vez que se entra en cada página. El enlace
-  «Ver el tutorial de esta página», al pie, lo repite. Los textos están en `js/guia.js`.
+- Bienvenida (solo la primera vez) y un tutorial sencillo la primera vez que se abre el frasco y cada
+  apartado de las herramientas. El botón «¿Cómo se usa?» (o el enlace del pie) lo repite. Los textos
+  están en `js/guia.js`.
+- Letra y botones grandes, pensando en personas mayores.
 
 ## Sobre el texto bíblico
 

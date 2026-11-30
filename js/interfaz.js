@@ -7,6 +7,7 @@
 
   /* Iconos de línea dibujados en una rejilla de 24 × 24. */
   const ICONOS = {
+    ayuda: '<circle cx="12" cy="12" r="9"/><path d="M9.300 9.300a2.700 2.700 0 1 1 3.900 2.400c-.8.4-1.200 1-1.200 1.900M12 17v.1"/>',
     casa: '<path d="M3 11 12 3.500 21 11M5.500 9.500v11h13v-11M10 20.500v-6h4v6"/>',
     barras: '<path d="M4 20v-9M10 20V4M16 20v-6M22 20H2"/>',
     cronometro: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M9.5 2.5h5M18.5 6.5l1.5-1.5"/>',

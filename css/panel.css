@@ -2,7 +2,7 @@
 .taller {
   --p-fondo: #f2f4f7; --p-sup: #ffffff; --p-sup-2: #f7f8fa;
   --p-borde: #e2e6ed; --p-borde-2: #cdd4de;
-  --p-tinta: #141c2b; --p-tinta-2: #4d586b; --p-tinta-3: #6a7487;
+  --p-tinta: #141c2b; --p-tinta-2: #4d586b; --p-tinta-3: #525d72;
   --p-marca: #1c3556; --p-marca-2: #284a76; --p-suave: #e9eef6;
   --p-oro: #e9a94b;
   --p-serie: #2f6c9c;
@@ -68,7 +68,7 @@
 .cifra-grande span { font-size: .9rem; font-weight: 500; letter-spacing: 0; color: var(--p-tinta-3); }
 
 /* ---------- Controles ---------- */
-.taller .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px;
+.taller .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px 16px;
   border: 1px solid var(--p-borde-2); border-radius: 10px; background: var(--p-sup); color: var(--p-tinta); font-weight: 600; font-size: .875rem;
   line-height: 1.2; text-decoration: none; box-shadow: 0 1px 2px rgba(20, 28, 43, .05); transition: background .15s, border-color .15s, transform .05s; }
 .taller .btn:hover { background: var(--p-sup-2); border-color: var(--p-tinta-3); filter: none; }
@@ -80,11 +80,14 @@
 .taller .btn.peligro { color: var(--p-mal); border-color: #e9bcb7; }
 .taller .btn.peligro:hover { background: var(--p-mal-f); }
 .taller .btn.peligro-lleno { background: var(--p-mal); border-color: var(--p-mal); color: #fff; }
-.taller .btn.chico { min-height: 32px; padding: 5px 11px; font-size: .8rem; border-radius: 8px; }
+.taller .btn.chico { min-height: 40px; padding: 5px 12px; font-size: .84rem; border-radius: 8px; }
+/* El botón de ayuda se distingue de los demás en cada apartado. */
+.taller .btn.ayuda { background: #fff2d6; border: 2px solid var(--p-oro); color: #5f3a00; }
+.taller .btn.ayuda:hover { background: #ffe6b4; border-color: var(--p-oro); }
 .taller .btn.chico .ico { width: 15px; height: 15px; }
 .taller .btn.grande { min-height: 50px; padding: 12px 26px; font-size: .98rem; border-radius: 12px; }
 .taller .btn.ancho-total { width: 100%; margin-top: 10px; }
-.icono-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none; padding: 0; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--p-tinta-3); }
+.icono-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--p-tinta-3); }
 .icono-btn:hover { background: var(--p-suave); color: var(--p-tinta); }
 .icono-btn.peligro:hover { background: var(--p-mal-f); color: var(--p-mal); }
 .icono-btn:disabled { opacity: .3; cursor: default; background: transparent; }
@@ -222,7 +225,7 @@
 .indicador { display: flex; align-items: center; gap: 12px; padding: 16px; background: var(--p-sup); border: 1px solid var(--p-borde); border-radius: 14px; box-shadow: var(--p-sombra); }
 .indicador-ico { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 11px; background: var(--p-suave); color: var(--p-marca); }
 .indicador.mal .indicador-ico { background: var(--p-mal-f); color: var(--p-mal); }
-.indicador small { display: block; font-size: .74rem; color: var(--p-tinta-3); white-space: nowrap; }
+.indicador small { display: block; font-size: .74rem; line-height: 1.25; color: var(--p-tinta-3); }
 .indicador strong { display: block; font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
 
 .barra-lista { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -308,6 +311,17 @@
 .taller form > .modal-texto { margin-bottom: 14px; }
 .modal-pie { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 
+/* En pantallas bajas las ventanas se aprietan para que los botones queden a la vista. */
+@media (max-height: 600px) {
+  .taller .modal { max-height: 97vh; }
+  .modal-caja { padding: 12px 16px; }
+  .modal-caja > header { margin-bottom: 8px; }
+  .taller form > .modal-texto { margin-bottom: 8px; font-size: .82rem; line-height: 1.35; }
+  .taller .modal .campos { gap: 8px; margin-bottom: 0; }
+  .taller .modal input { min-height: 42px; }
+  .modal-pie { margin-top: 12px; }
+}
+
 /* ---------- Pantallas angostas ---------- */
 @container (max-width: 760px) {
   .rejilla > * { grid-column: span 12; }
@@ -334,7 +348,7 @@
     margin: 0 calc(-1 * clamp(14px, 3vw, 36px)); padding: 8px; border-width: 0 0 1px; border-radius: 0; }
   .menu-grupo { display: none; }
   .app-menu button { position: relative; flex: 0 0 calc(25% - 3px); flex-direction: column; justify-content: center; gap: 4px; min-width: 0; min-height: 56px; padding: 6px 2px;
-    font-size: .7rem; line-height: 1.15; text-align: center; white-space: normal; }
+    font-size: .74rem; line-height: 1.15; text-align: center; white-space: normal; }
   .activo { position: absolute; top: 7px; left: calc(50% + 13px); margin: 0; }
 }
 @media (min-width: 640px) and (max-width: 920px) {
@@ -344,9 +358,11 @@
 @media (max-width: 350px) {
   .app-menu { padding: 6px 4px; gap: 2px; }
   .app-menu button { font-size: .64rem; }
+  .app-menu .ico { width: 22px; height: 22px; }
 }
 @media (max-width: 520px) {
   .app-rapidas { width: 100%; }
   .taller .app-rapidas .btn { flex: 1; }
   .taller .campos.dos { grid-template-columns: minmax(0, 1fr); }
+  .taller .modal-pie .btn { flex: 1 1 auto; padding-inline: 10px; }
 }

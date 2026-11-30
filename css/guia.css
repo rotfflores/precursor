@@ -46,13 +46,16 @@ dialog.guia::backdrop { background: transparent; }
   box-shadow: 0 0 0 4px rgba(233, 169, 75, .35), 0 0 0 200vmax rgba(9, 16, 28, .76);
   transition: left .3s, top .3s, width .3s, height .3s; }
 .guia-foco.sin-destino { border-color: transparent; }
-.guia-tarjeta { position: fixed; width: min(320px, calc(100% - 24px)); padding: 14px 16px; border-radius: 18px; background: var(--papel);
-  color: var(--tinta); border: 1px solid var(--borde); box-shadow: 0 18px 50px rgba(0, 0, 0, .45); transition: left .3s, top .3s; }
-.guia-cuenta { margin: 0 0 2px; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--miel-osc); }
-.guia-tarjeta h2 { margin: 0 0 4px; font-size: 1.15rem; }
-.guia-texto { margin: 0 0 12px; font-size: .86rem; line-height: 1.45; color: var(--tinta-2); }
+.guia-tarjeta { position: fixed; width: min(380px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; padding: 14px 16px;
+  border-radius: 18px; background: var(--papel); color: var(--tinta); border: 2px solid var(--miel); box-shadow: 0 18px 50px rgba(0, 0, 0, .45);
+  transition: left .3s, top .3s; }
+.guia-cuenta { margin: 0 0 2px; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--miel-osc); }
+.guia-tarjeta h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.guia-texto { margin: 0 0 12px; font-size: 1rem; line-height: 1.4; }
 .guia-botones { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
-.guia-saltar { margin-right: auto; padding: 4px 0; border: 0; background: none; font-size: .8rem; font-weight: 700; color: var(--tinta-2); text-decoration: underline; }
+.guia-botones .btn { min-height: 46px; padding: 8px 18px; font-size: .92rem; }
+.guia-saltar { min-height: 44px; margin-right: auto; padding: 4px 2px; border: 0; background: none; font-size: .88rem; font-weight: 700;
+  color: var(--tinta-2); text-decoration: underline; }
 
 /* Enlace del pie para repetir el tutorial */
 .ver-tutorial { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; }

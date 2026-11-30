@@ -8,6 +8,8 @@
   const TEXTO_DIARIO = 'https://wol.jw.org/es/wol/h/r4/lp-s';
   const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
   const $ = id => document.getElementById(id);
+  /* Marca una parte para que el tutorial de su apartado pueda señalarla. */
+  const guia = (nombre, nodo) => { if (nodo) nodo.dataset.guia = nombre; return nodo; };
 
   let anioElegido = D.anioServicio(D.hoy());
   let mesElegido = D.iso(D.hoy()).slice(0, 7);
@@ -131,7 +133,7 @@
 
     return [
       U.cabecera('Inicio', 'Tus horas y lo que encontrarás aquí.'),
-      el('div', { class: 'rejilla' }, llevas, apartados)
+      el('div', { class: 'rejilla' }, llevas, guia('apartados', apartados))
     ];
   }
 
@@ -234,7 +236,8 @@
 
     return [
       U.cabecera('Mis horas', 'Tu avance frente a la meta anual y mensual.', selector),
-      el('div', { class: 'rejilla' }, resumen, esteMes, grafica, registros, previas)
+      el('div', { class: 'rejilla' }, guia('avance', resumen), guia('mes', esteMes), guia('grafica', grafica),
+        guia('registros', registros), guia('previas', previas))
     ];
   }
 
@@ -253,7 +256,7 @@
     const reloj = U.tarjeta({ clase: 'c8 centrada' },
       U.chip(corre ? 'En curso' : ms ? 'En pausa' : 'Listo para empezar', corre ? 'bien' : ms ? 'ojo' : ''),
       U.anillo({ fraccion: (ms % 3600000) / 3600000, valor: D.comoReloj(ms), detalle: 'una vuelta = 1 hora', id: 'reloj', tono: 'reloj' }),
-      el('div', { class: 'fila centro' },
+      guia('controles', el('div', { class: 'fila centro' },
         principal,
         ms || corre ? U.boton('Anotar tiempo', () => {
           const min = Math.round(D.transcurrido(c) / 60000);
@@ -264,7 +267,7 @@
         }, { tipo: 'grande', ico: 'check' }) : null,
         ms || corre ? U.botonIcono('basura', 'Descartar el tiempo', async () => {
           if (await U.confirmar({ titulo: 'Descartar tiempo', texto: 'El tiempo del cronómetro se perderá sin anotarse.', accion: 'Descartar' })) guardar(limpio);
-        }, { tipo: 'peligro' }) : null),
+        }, { tipo: 'peligro' }) : null)),
       el('p', { class: 'suave' }, 'Puedes cerrar la página: el tiempo se conserva.'));
 
     const hoy = D.iso(D.hoy());
@@ -276,7 +279,7 @@
           el('div', { class: 'crece' }, el('strong', {}, D.horas(r.min)), el('p', { class: 'suave' }, r.nota || 'Sin nota')))))
         : el('p', { class: 'suave' }, 'Todavía no has anotado tiempo hoy.'));
 
-    return [U.cabecera('Cronómetro', 'Mide tu tiempo en el ministerio y anótalo con un toque.'), el('div', { class: 'rejilla' }, reloj, lateral)];
+    return [U.cabecera('Cronómetro', 'Mide tu tiempo en el ministerio y anótalo con un toque.'), el('div', { class: 'rejilla' }, reloj, guia('hoy', lateral))];
   }
 
   setInterval(() => {
@@ -399,9 +402,10 @@
         el('button', { type: 'button', id: `filtro-${id}`, 'aria-pressed': String(filtro === id), onclick: () => { filtro = id; pintar(); } }, texto))));
 
     return [
-      U.cabecera('Revisitas y cursos', 'A quién visitar, cuándo y de qué hablar.', U.boton('Agregar', () => editarVisita(), { tipo: 'principal', ico: 'mas' })),
-      cifras,
-      U.tarjeta({}, herramientas, listado),
+      U.cabecera('Revisitas y cursos', 'A quién visitar, cuándo y de qué hablar.',
+        U.boton('Agregar', () => editarVisita(), { tipo: 'principal', ico: 'mas', id: 'agregar-visita' })),
+      guia('cifras', cifras),
+      U.tarjeta({}, guia('buscar', herramientas), guia('lista', listado)),
       U.nota('candado', 'Estos datos se quedan en tu dispositivo.')
     ];
   }
@@ -448,7 +452,8 @@
       })));
     calcular();
 
-    return [U.cabecera('Mi semana', 'Reparte tus horas y comprueba si el plan alcanza la meta.'), el('div', { class: 'rejilla' }, dias, resultado)];
+    return [U.cabecera('Mi semana', 'Reparte tus horas y comprueba si el plan alcanza la meta.'),
+      el('div', { class: 'rejilla' }, guia('dias', dias), guia('plan', resultado))];
   }
 
   /* ---------- Rutina espiritual ---------- */
@@ -506,7 +511,7 @@
 
     const hoyHechos = cuenta(clave);
     const lista = U.tarjeta({ titulo: 'Hoy', subtitulo: D.mayuscula(f.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' })), clase: 'c7' },
-      habitos, nuevo);
+      guia('habitos', habitos), guia('nuevo', nuevo));
 
     const semana = el('ol', { class: 'semana-puntos' }, Array.from({ length: 7 }, (_, i) => {
       const dia = hace(6 - i);
@@ -519,10 +524,10 @@
     }));
 
     const lateral = el('div', { class: 'columna c5' },
-      U.tarjeta({ clase: 'centrada' },
+      guia('racha', U.tarjeta({ clase: 'centrada' },
         U.anillo({ fraccion: total ? hoyHechos / total : 0, valor: `${hoyHechos}/${total}`, detalle: 'hoy', tono: 'bien' }),
-        el('p', { class: 'racha' }, U.icono('llama'), racha ? `${racha} ${racha === 1 ? 'día seguido' : 'días seguidos'}` : 'Comienza tu racha hoy')),
-      U.tarjeta({ titulo: 'Últimos 7 días' }, semana));
+        el('p', { class: 'racha' }, U.icono('llama'), racha ? `${racha} ${racha === 1 ? 'día seguido' : 'días seguidos'}` : 'Comienza tu racha hoy'))),
+      guia('dias7', U.tarjeta({ titulo: 'Últimos 7 días' }, semana)));
 
     return [U.cabecera('Rutina espiritual', 'Cuida primero tu relación con Jehová.'), el('div', { class: 'rejilla' }, lista, lateral)];
   }
@@ -595,11 +600,11 @@
       nombre ? null : el('button', { type: 'button', class: 'enlace', onclick: () => abrir('ajustes') }, 'Agregar mi nombre en Ajustes'));
 
     const vista = U.tarjeta({ titulo: 'Vista previa', clase: 'c7' }, hoja,
-      el('div', { class: 'fila derecha' },
+      guia('enviar', el('div', { class: 'fila derecha' },
         navigator.share ? U.boton('Compartir', async () => { try { await navigator.share({ text: redactar() }); } catch (e) { /* cancelado */ } }, { ico: 'compartir' }) : null,
-        U.boton('Copiar informe', async () => avisar(await copiar(redactar()) ? 'Informe copiado' : 'No se pudo copiar'), { tipo: 'principal', ico: 'copiar' })));
+        U.boton('Copiar informe', async () => avisar(await copiar(redactar()) ? 'Informe copiado' : 'No se pudo copiar'), { tipo: 'principal', ico: 'copiar' }))));
 
-    return [U.cabecera('Informe mensual', 'Revísalo y envíalo como acostumbres.'), el('div', { class: 'rejilla' }, editor, vista)];
+    return [U.cabecera('Informe mensual', 'Revísalo y envíalo como acostumbres.'), el('div', { class: 'rejilla' }, guia('datos', editor), vista)];
   }
 
   /* ---------- Ajustes y respaldo ---------- */
@@ -671,12 +676,12 @@
     return [
       U.cabecera('Ajustes', 'Tus metas y tus datos.'),
       el('div', { class: 'rejilla' },
-        U.tarjeta({ titulo: 'Perfil y metas', clase: 'c6' }, form),
+        guia('perfil', U.tarjeta({ titulo: 'Perfil y metas', clase: 'c6' }, form)),
         el('div', { class: 'columna c6' },
-          U.tarjeta({ titulo: 'Respaldo', subtitulo: 'Tus datos viven solo en este navegador.' },
+          guia('respaldo', U.tarjeta({ titulo: 'Respaldo', subtitulo: 'Tus datos viven solo en este navegador.' },
             opcion('Descargar copia', 'Incluye tus revisitas: guárdala en un lugar seguro.', U.boton('Descargar', exportar, { ico: 'bajar' })),
             opcion('Restaurar copia', 'Para recuperar datos o pasarlos a otro dispositivo.', U.boton('Restaurar', () => archivo.click(), { ico: 'subir' })),
-            archivo),
+            archivo)),
           U.tarjeta({ titulo: 'Zona de cuidado', clase: 'zona-peligro' },
             opcion('Borrar todos mis datos', 'Horas, revisitas, plan semanal y rutina.', U.boton('Borrar', async () => {
               if (!await U.confirmar({ titulo: 'Borrar todos los datos', texto: 'Se borrarán tus horas, revisitas, plan semanal y rutina. No se puede deshacer.', accion: 'Borrar todo' })) return;
@@ -758,13 +763,14 @@
     const cambia = id !== activa;
     activa = id;
     pintar();
-    if (cambia) {
-      vista.classList.remove('entrar');
-      void vista.offsetWidth; // reinicia la animación
-      vista.classList.add('entrar');
-      /* Si se estaba más abajo, volver al inicio de la herramienta. */
-      if (vista.getBoundingClientRect().top < 0) vista.scrollIntoView({ block: 'start' });
-    }
+    if (!cambia) return;
+    vista.classList.remove('entrar');
+    /* La primera vez que se abre un apartado, se explica cómo se usa. */
+    if (window.Guia && window.Guia.primeraVez(id)) return;
+    void vista.offsetWidth; // reinicia la animación
+    vista.classList.add('entrar');
+    /* Si se estaba más abajo, volver al inicio de la herramienta. */
+    if (vista.getBoundingClientRect().top < 0) vista.scrollIntoView({ block: 'start' });
   }
 
   function pintar() {
@@ -777,7 +783,10 @@
     const panel = PESTANAS.find(p => p[0] === activa)[3];
     /* Al volver a dibujar, el foco del teclado se queda donde estaba. */
     const enfocado = vista.contains(document.activeElement) ? document.activeElement.id : '';
+    vista.dataset.apartado = activa;
     vista.replaceChildren(...panel().filter(Boolean));
+    vista.querySelector('.vista-cabeza .fila').prepend(
+      U.boton('¿Cómo se usa?', () => window.Guia.tutorial(activa), { tipo: 'ayuda', ico: 'ayuda', id: 'como-se-usa' }));
     if (enfocado && $(enfocado)) $(enfocado).focus({ preventScroll: true });
     pintarCabecera();
     pintarEstadoCrono();

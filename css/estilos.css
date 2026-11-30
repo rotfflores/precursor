@@ -19,7 +19,8 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
+/* Letra un poco más grande que la normal, para leer con comodidad. */
+html { scroll-behavior: smooth; font-size: 112.5%; }
 body { margin: 0; font-family: var(--cuerpo); background: var(--arena); color: var(--tinta); line-height: 1.55; }
 h1, h2, h3 { font-family: var(--titulo); line-height: 1.15; margin: 0 0 .5em; }
 p { margin: 0 0 .8em; }
@@ -102,7 +103,7 @@ label.marca-caja { flex-direction: row; align-items: center; gap: 10px; font-siz
 .aviso { position: fixed; left: 50%; bottom: 22px; translate: -50% 20px; z-index: 50; max-width: 90vw; padding: 11px 18px; border-radius: 99px;
   background: var(--tinta); color: var(--crema); font-weight: 700; font-size: .9rem; text-align: center; opacity: 0; pointer-events: none; transition: .25s; }
 .aviso.visible { opacity: 1; translate: -50% 0; }
-.pie { text-align: center; padding: 18px 16px 28px; font-size: .66rem; color: var(--tinta-2); border-top: 1px solid var(--borde); }
+.pie { text-align: center; padding: 18px 16px 28px; font-size: 10.6px; color: var(--tinta-2); border-top: 1px solid var(--borde); }
 .pie p { max-width: 90ch; margin: 0 auto 3px; }
 
 @media (max-width: 860px) {
@@ -113,15 +114,15 @@ label.marca-caja { flex-direction: row; align-items: center; gap: 10px; font-siz
 }
 @media (max-width: 480px) {
   .barra { gap: 6px; }
-  .barra nav a { font-size: .76rem; padding: 5px 8px; }
-  .marca { font-size: 1.3rem; }
+  .barra nav a { font-size: .72rem; padding: 6px 8px; }
+  .marca { font-size: 1.15rem; }
   .sentimiento { font-size: .82rem; gap: 7px; padding: 8px; }
   .cara { font-size: 1.25rem; }
 }
 @media (max-width: 359px) {
   .barra { padding: 0 8px; }
-  .barra nav a { font-size: .7rem; padding: 5px 6px; }
-  .marca { font-size: 1.15rem; }
+  .barra nav a { font-size: .66rem; padding: 6px; }
+  .marca { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

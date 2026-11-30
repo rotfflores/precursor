@@ -1,25 +1,68 @@
-/* Bienvenida (una sola vez) y tutorial la primera vez que se entra en cada página. */
+/* Bienvenida (una sola vez) y un tutorial la primera vez que se ve cada parte. */
 (function () {
   'use strict';
 
   const { Almacen, el, DESTINATARIO } = window.Comun;
   const pagina = document.body.classList.contains('pagina-herramientas') ? 'herramientas' : 'frasco';
+  const parte = nombre => `[data-guia="${nombre}"]`;
 
-  /* Cada paso señala una parte de la página ("en"); sin ella, la tarjeta sale al centro. */
+  /* Un tutorial para el frasco y otro para cada apartado del menú de herramientas.
+     Frases cortas y sencillas. Cada paso señala una parte de la página ("en"). */
   const TUTORIALES = {
     frasco: [
       { en: '#botones', titulo: '¿Cómo te sientes?', texto: 'Toca el botón que mejor describa tu ánimo. El frasco se abrirá y sacará una notita para ti.' },
-      { en: '#escenario', titulo: 'Tu frasco', texto: 'Arrástralo para girarlo. Si lo tocas, saca una notita al azar.' },
-      { en: '#sorpresa', titulo: 'Sorpréndeme', texto: '¿No sabes cuál elegir? Este botón saca una notita de cualquier sentimiento.' },
-      { titulo: 'La notita', texto: 'Verás la cita, un resumen y el botón «Leer el texto bíblico». Para cerrarla, toca la × o fuera de ella.' },
-      { en: '.barra nav a[href="herramientas.html"]', titulo: 'Tus herramientas', texto: 'Aquí tienes tus horas, tus revisitas, tu informe y más.' }
+      { en: '#escenario', titulo: 'Tu frasco', texto: 'Puedes girarlo con el dedo. Si lo tocas, saca una notita.' },
+      { en: '#sorpresa', titulo: 'Sorpréndeme', texto: '¿No sabes cuál elegir? Toca este botón.' },
+      { titulo: 'La notita', texto: 'Para leer el texto, toca «Leer el texto bíblico». Para cerrar la notita, toca la ×.' },
+      { en: '.barra nav a[href="herramientas.html"]', titulo: 'Tus herramientas', texto: 'Toca «Herramientas» para anotar tus horas y mucho más.' }
     ],
-    herramientas: [
-      { en: '#app-rapidas', titulo: 'Anota tu tiempo', texto: 'Con «Anotar tiempo» registras tus horas. El cronómetro las mide mientras predicas.' },
-      { en: '#pestanas', titulo: 'El menú', texto: 'Toca una opción para abrir cada herramienta.' },
-      { en: '#llevas', titulo: 'Lo que llevas', texto: 'En «Inicio» ves tus horas del mes y del año, y para qué sirve cada apartado.' },
-      { en: '#tab-informe', titulo: 'Informe', texto: 'Revisa los datos del mes y copia o comparte tu informe.' },
-      { en: '#tab-ajustes', titulo: 'Ajustes y respaldo', texto: 'Cambia tus metas y descarga una copia. Tus datos se guardan solo en este dispositivo.' }
+    inicio: [
+      { en: '#pestanas', titulo: 'El menú', texto: 'Toca un dibujo para abrirlo. El de color azul es el que estás viendo.' },
+      { en: '#llevas', titulo: 'Tus horas', texto: 'Aquí ves las horas que llevas este mes y este año.' },
+      { en: '#app-rapidas .btn.destacado', titulo: 'Anotar tiempo', texto: 'Después de predicar, toca este botón, escribe tus horas y toca «Guardar».' },
+      { en: parte('apartados'), titulo: '¿Para qué sirve cada uno?', texto: 'Aquí se explica cada apartado. Toca cualquiera para abrirlo.' },
+      { en: '#como-se-usa', titulo: '¿Necesitas ayuda?', texto: 'Cada apartado tiene el botón «¿Cómo se usa?». Tócalo cuando tengas dudas.' }
+    ],
+    progreso: [
+      { en: parte('avance'), titulo: 'Tu año', texto: 'El círculo muestra cuánto llevas de tu meta del año, y cuántas horas te faltan.' },
+      { en: parte('mes'), titulo: 'Este mes', texto: 'Aquí ves tus horas de este mes y cuántas te faltan.' },
+      { en: '#app-rapidas .btn.destacado', titulo: 'Añadir horas', texto: 'Toca «Anotar tiempo», escribe las horas y los minutos, y toca «Guardar».' },
+      { en: parte('grafica'), titulo: 'Mes por mes', texto: 'Cada columna es un mes. Toca una para ver lo que anotaste.' },
+      { en: parte('registros'), titulo: '¿Te equivocaste?', texto: 'Aquí está lo que anotaste. Con el bote de basura borras una línea.' },
+      { en: parte('previas'), titulo: 'Horas anteriores', texto: 'Son las que ya llevabas antes de usar la página. Si cambias el número, toca «Guardar».' }
+    ],
+    cronometro: [
+      { en: '#crono-principal', titulo: '1. Empieza', texto: 'Cuando comiences a predicar, toca este botón. El reloj empezará a contar.' },
+      { en: '.anillo.reloj', titulo: 'El reloj', texto: 'Aquí ves el tiempo. Aunque cierres la página, sigue contando.' },
+      { en: parte('controles'), titulo: '2. Pausa o guarda', texto: 'Si descansas, toca «Pausar». Al terminar, toca «Anotar tiempo».' },
+      { en: parte('hoy'), titulo: '3. Revisa', texto: 'Aquí aparece lo que anotaste hoy.' }
+    ],
+    visitas: [
+      { en: '#agregar-visita', titulo: 'Agregar una persona', texto: 'Toca «Agregar». Escribe su nombre, de qué hablaron y cuándo volverás. Luego toca «Guardar».' },
+      { en: parte('cifras'), titulo: 'De un vistazo', texto: 'Cuántas revisitas y cursos tienes, cuáles tocan hoy y cuáles están atrasadas.' },
+      { en: parte('buscar'), titulo: 'Buscar', texto: 'Escribe un nombre para encontrarlo, o toca «Revisitas» o «Cursos».' },
+      { en: parte('lista'), titulo: 'Tu lista', texto: 'Después de visitar, toca «Visitada hoy». El lápiz sirve para cambiar y el bote de basura para borrar.' }
+    ],
+    semana: [
+      { en: parte('dias'), titulo: 'Tus días', texto: 'Con los botones + y − pon cuántas horas piensas predicar cada día. Se guarda solo.' },
+      { en: parte('plan'), titulo: '¿Te alcanza?', texto: 'Aquí dice si con ese plan alcanzas tu meta, o cuántas horas faltan.' }
+    ],
+    informe: [
+      { en: parte('datos'), titulo: '1. Elige el mes', texto: 'Con las flechas elige el mes. Pon tus cursos bíblicos y, si quieres, un comentario.' },
+      { en: '.hoja', titulo: '2. Revisa', texto: 'Así queda tu informe. Las horas salen de lo que anotaste.' },
+      { en: parte('enviar'), titulo: '3. Envíalo', texto: 'Toca «Copiar informe». Luego abre tus mensajes, deja el dedo apretado y toca «Pegar».' }
+    ],
+    rutina: [
+      { en: parte('habitos'), titulo: 'Marca lo que hiciste', texto: 'Cuando termines una actividad, toca su círculo.' },
+      { en: parte('nuevo'), titulo: 'Agregar otra', texto: 'Escribe una actividad y toca «Agregar».' },
+      { en: parte('racha'), titulo: 'Hoy', texto: 'Aquí ves cuántas llevas hoy y cuántos días seguidos.' },
+      { en: parte('dias7'), titulo: 'Tu semana', texto: 'Un círculo verde quiere decir que ese día completaste todo.' }
+    ],
+    ajustes: [
+      { en: parte('perfil'), titulo: 'Tu nombre y metas', texto: 'Escribe tu nombre y tus metas de horas. Después toca «Guardar cambios».' },
+      { en: '.interruptor', titulo: 'Horas de crédito', texto: 'Enciéndelo solo si quieres que cuenten en tus metas.' },
+      { en: parte('respaldo'), titulo: 'Guarda una copia', texto: '«Descargar» guarda una copia de tus datos. «Restaurar» los recupera.' },
+      { en: '.zona-peligro', titulo: '¡Cuidado!', texto: '«Borrar» elimina todos tus datos y ya no se pueden recuperar.' }
     ]
   };
 
@@ -64,9 +107,12 @@
   }
 
   /* ---------- Tutorial ---------- */
-  function tutorial() {
-    if (document.querySelector('dialog[open]')) return;
-    const pasos = TUTORIALES[pagina];
+  /* Devuelve true si el tutorial quedó abierto. */
+  function tutorial(clave) {
+    if (document.querySelector('dialog[open]')) return false;
+    /* Se omiten los pasos cuya parte no está en pantalla. */
+    const pasos = (TUTORIALES[clave] || []).filter(p => !p.en || document.querySelector(p.en));
+    if (!pasos.length) return false;
     let actual = 0;
     let abierto = true;
     let cerrar = null;
@@ -75,10 +121,10 @@
     const cuenta = el('p', { class: 'guia-cuenta' });
     const titulo = el('h2', { id: 'guia-titulo' });
     const texto = el('p', { class: 'guia-texto' });
-    const saltar = el('button', { type: 'button', class: 'guia-saltar', onclick: () => cerrar() }, 'Saltar');
-    const atras = el('button', { type: 'button', class: 'btn chico', onclick: () => ir(actual - 1) }, 'Atrás');
+    const saltar = el('button', { type: 'button', class: 'guia-saltar', onclick: () => cerrar() }, 'Salir');
+    const atras = el('button', { type: 'button', class: 'btn', onclick: () => ir(actual - 1) }, 'Atrás');
     const sigue = el('button', {
-      type: 'button', class: 'btn chico principal',
+      type: 'button', class: 'btn principal',
       onclick: () => (actual < pasos.length - 1 ? ir(actual + 1) : cerrar())
     });
     const tarjeta = el('div', { class: 'guia-tarjeta' },
@@ -145,8 +191,12 @@
       abierto = false;
       window.removeEventListener('scroll', alDesplazar);
       window.removeEventListener('resize', alCambiarTamano);
-      Almacen.guardar('tutoriales', { ...Almacen.leer('tutoriales', {}), [pagina]: true });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      Almacen.guardar('tutoriales', { ...Almacen.leer('tutoriales', {}), [clave]: true });
+      /* Se regresa de inmediato al principio de lo que se estaba explicando: un desplazamiento
+         suave podría seguir en marcha al abrir otro tutorial y descolocarlo. */
+      const vista = document.getElementById('paneles');
+      if (vista && clave !== 'inicio') vista.scrollIntoView({ behavior: 'instant', block: 'start' });
+      else window.scrollTo({ top: 0, behavior: 'instant' });
     }, foco, tarjeta);
 
     window.addEventListener('scroll', alDesplazar, { passive: true });
@@ -154,13 +204,20 @@
     ir(0);
     /* Las tipografías pueden llegar después y mover la página. */
     if (document.fonts) document.fonts.ready.then(() => { if (abierto) colocar(true); });
+    return true;
   }
 
-  const primeraVez = () => { if (!Almacen.leer('tutoriales', {})[pagina]) tutorial(); };
+  const claveActual = () => (pagina === 'frasco' ? 'frasco' : document.getElementById('paneles').dataset.apartado);
+  const primeraVez = clave => (Almacen.leer('tutoriales', {})[clave] ? false : tutorial(clave));
   /* En las herramientas, antes del tutorial se preguntan las horas que ya se llevan. */
-  const alEntrar = () => (window.preguntarHoras ? window.preguntarHoras(primeraVez) : primeraVez());
+  const alEntrar = () => {
+    const explicar = () => primeraVez(claveActual());
+    if (window.preguntarHoras) window.preguntarHoras(explicar);
+    else explicar();
+  };
 
-  document.querySelectorAll('[data-tutorial]').forEach(b => b.addEventListener('click', tutorial));
+  window.Guia = { tutorial, primeraVez };
+  document.querySelectorAll('[data-tutorial]').forEach(b => b.addEventListener('click', () => tutorial(claveActual())));
   if (Almacen.leer('bienvenida', false)) alEntrar();
   else bienvenida(alEntrar);
 })();
