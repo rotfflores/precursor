@@ -4,9 +4,6 @@
 
   const PREFIJO = 'notitas.';
   const memoria = {};
-  /* Para quién es la página: sale en la bienvenida y es el nombre inicial en Ajustes. */
-  const DESTINATARIO = 'Yazmin';
-
   const Almacen = {
     leer(clave, porDefecto) {
       try {
@@ -75,6 +72,21 @@
 
   const enlaceBiblia = codigo =>
     'https://www.jw.org/finder?srcid=jwlshare&wtlocale=S&prefer=lang&bible=' + codigo + '&pub=nwtsty';
+
+  /* Para quién es la página: sale en la bienvenida y es el nombre inicial en Ajustes.
+     Cada enlace o código QR puede traer su nombre (…/#para=Lety). Lo que va después de «#»
+     no se envía al servidor. El nombre se recuerda en el teléfono para las demás páginas. */
+  function destinatario() {
+    const delEnlace = (new URLSearchParams(location.hash.slice(1)).get('para') || '').trim().slice(0, 60);
+    const guardado = Almacen.leer('destinatario', null);
+    if (!delEnlace) return guardado || 'Yazmin';
+    if (delEnlace !== guardado) {
+      Almacen.guardar('destinatario', delEnlace);
+      Almacen.borrar('bienvenida'); /* nombre nuevo: se vuelve a saludar */
+    }
+    return delEnlace;
+  }
+  const DESTINATARIO = destinatario();
 
   window.Comun = { Almacen, el, avisar, copiar, enlaceBiblia, DESTINATARIO };
 })();
