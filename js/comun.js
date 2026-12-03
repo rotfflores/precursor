@@ -76,8 +76,9 @@
   /* Para quién es la página: sale en la bienvenida y es el nombre inicial en Ajustes.
      Cada enlace o código QR puede traer su nombre (…/#para=Lety). Lo que va después de «#»
      no se envía al servidor. El nombre se recuerda en el teléfono para las demás páginas. */
+  const datosEnlace = new URLSearchParams(location.hash.slice(1));
   function destinatario() {
-    const delEnlace = (new URLSearchParams(location.hash.slice(1)).get('para') || '').trim().slice(0, 60);
+    const delEnlace = (datosEnlace.get('para') || '').trim().slice(0, 60);
     const guardado = Almacen.leer('destinatario', null);
     if (!delEnlace) return guardado || 'Yazmin';
     if (delEnlace !== guardado) {
@@ -87,6 +88,12 @@
     return delEnlace;
   }
   const DESTINATARIO = destinatario();
+
+  /* Color de las herramientas: «…&color=rosa» en el enlace. Un enlace con nombre y sin color
+     usa el azul. También se recuerda en el teléfono. */
+  const colorEnlace = datosEnlace.get('color') || (datosEnlace.get('para') ? 'azul' : null);
+  if (colorEnlace) Almacen.guardar('color', colorEnlace);
+  document.documentElement.classList.toggle('rosa', (colorEnlace || Almacen.leer('color', 'azul')) === 'rosa');
 
   window.Comun = { Almacen, el, avisar, copiar, enlaceBiblia, DESTINATARIO };
 })();

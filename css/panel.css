@@ -322,6 +322,29 @@
   .modal-pie { margin-top: 12px; }
 }
 
+/* ---------- Color rosa ---------- */
+/* Se activa con «color=rosa» en el enlace (js/comun.js). Sin eso queda el azul. */
+.rosa .pagina-herramientas { --noche: #6d1f47; --miel: #f59ac0; --miel-osc: #a12b62; --borde: #ecd0dc; background: #fbf1f5; }
+.rosa .taller {
+  --p-fondo: #fbf1f5; --p-sup-2: #fdf7f9;
+  --p-borde: #f0dae3; --p-borde-2: #e0bccb;
+  --p-tinta: #2e1621; --p-tinta-2: #66485a; --p-tinta-3: #70505f;
+  --p-marca: #8e2457; --p-marca-2: #a92f6a; --p-suave: #f9e5ee;
+  --p-oro: #f59ac0;
+  --p-serie: #c2477c;
+}
+.rosa .taller .app-sobre { color: #a12b62; }
+.rosa .taller .btn.destacado { color: #3d0a22; }
+.rosa .taller .btn.destacado:hover { background: #f8b0ce; }
+.rosa .taller .btn.ayuda { background: #fde6f0; color: #7a1445; }
+.rosa .taller .btn.ayuda:hover { background: #fbd5e6; }
+.rosa .taller input:focus, .rosa .taller select:focus, .rosa .taller textarea:focus { box-shadow: 0 0 0 3px rgba(169, 47, 106, .18); }
+.rosa .chip.info, .rosa .avatar:not(.curso) { background: #fbe0ec; color: #8e2457; }
+.rosa .g-meta { border-top-color: #8e2457; }
+.rosa .g-meta span { color: #8e2457; }
+.rosa .g-columna:hover, .rosa .g-columna.elegida { background: rgba(194, 71, 124, .08); }
+.rosa .plan-barra { background: rgba(194, 71, 124, .14); }
+
 /* ---------- Pantallas angostas ---------- */
 @container (max-width: 760px) {
   .rejilla > * { grid-column: span 12; }

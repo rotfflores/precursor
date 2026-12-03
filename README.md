@@ -18,6 +18,7 @@ El frasco 3D necesita internet (carga three.js desde un CDN); sin conexión se m
   (o se agregan más tarde).
 - La bienvenida está personalizada: el nombre va al final del enlace (`…/#para=Lety`), sirve para un
   código QR por persona. Sin nombre en el enlace se usa el de `js/comun.js`.
+- Las herramientas salen en azul; con `&color=rosa` al final del enlace salen en rosa.
 - Mis horas (meta anual y mensual, año de servicio de septiembre a agosto).
 - Cronómetro, revisitas y cursos, plan semanal, rutina espiritual e informe mensual.
 - Ajustes y respaldo.
